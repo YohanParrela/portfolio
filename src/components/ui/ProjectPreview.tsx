@@ -45,6 +45,7 @@ export function ProjectPreview({ title, liveUrl, previewImage }: ProjectPreviewP
       href={liveUrl}
       target="_blank"
       rel="noreferrer"
+      data-cursor="preview"
       aria-label={`Abrir pré-visualização ao vivo de ${title}`}
       className="group/preview relative block overflow-hidden rounded-xl border border-white/[0.08] bg-[#0c0c10]"
     >
