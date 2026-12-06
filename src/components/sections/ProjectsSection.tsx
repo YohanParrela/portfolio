@@ -47,7 +47,7 @@ export function ProjectsSection() {
                 Sites &amp; Automações
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-                Clique em qualquer pré-visualização para abrir o projeto hospedado na Vercel.
+                Clique em qualquer pré-visualização para abrir o projeto ao vivo ou ver o repositório.
               </p>
             </div>
 
@@ -170,7 +170,7 @@ export function ProjectsSection() {
                         </div>
 
                         <div className="flex items-center gap-2">
-                          {project.githubUrl && (
+                          {project.githubUrl && project.githubUrl !== project.liveUrl && (
                             <a
                               href={project.githubUrl}
                               target="_blank"
@@ -189,7 +189,9 @@ export function ProjectsSection() {
                             rel="noreferrer"
                             className="inline-flex items-center gap-1 rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-white"
                           >
-                            <span>Abrir</span>
+                            <span>
+                              {project.liveUrl.includes('github.com') ? 'Ver no GitHub' : 'Abrir'}
+                            </span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </a>
                         </div>

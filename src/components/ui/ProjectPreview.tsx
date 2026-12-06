@@ -21,6 +21,8 @@ export function ProjectPreview({ title, liveUrl, previewImage }: ProjectPreviewP
   }, [hasLocal, previewImage, liveUrl]);
 
   const domain = getDisplayDomain(liveUrl);
+  const isGithubLink = domain === 'github.com';
+  const openLabel = isGithubLink ? 'Abrir no GitHub' : 'Abrir na Vercel';
   const imgSrc =
     stage === 'local' && previewImage
       ? previewImage
@@ -88,7 +90,7 @@ export function ProjectPreview({ title, liveUrl, previewImage }: ProjectPreviewP
         {/* Hover Overlay CTA */}
         <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/65 via-black/10 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover/preview:opacity-100">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-zinc-950/90 px-3 py-1.5 text-xs font-medium text-zinc-100 backdrop-blur-md">
-            Abrir na Vercel
+            {openLabel}
             <ArrowUpRight className="h-3.5 w-3.5 text-indigo-400" />
           </span>
         </div>

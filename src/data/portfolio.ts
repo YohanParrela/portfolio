@@ -7,13 +7,13 @@ export interface ProjectItem {
   shortDescription: string;
   impact: string;
   stack: string[];
-  /** Link do projeto hospedado na Vercel */
+  /** Link principal do projeto (Vercel ou repositório no GitHub) */
   liveUrl: string;
-  /** Link opcional do repositório (ótimo para recrutadores) */
+  /** Link opcional do repositório no GitHub (útil para recrutadores) */
   githubUrl?: string;
   /**
-   * Caminho do print local dentro da pasta `public/` (ex: "/previews/meu-site.png").
-   * DICA: Se deixar vazio (""), o portfólio tenta gerar um print automático direto do `liveUrl`.
+   * Caminho do print local dentro da pasta `public/` (ex: "/previews/orcaflow.jpg").
+   * DICA: Se deixar vazio (""), o portfólio gera um print automático direto do `liveUrl`.
    */
   previewImage?: string;
   featured?: boolean;
@@ -30,7 +30,7 @@ export interface StackItem {
 /**
  * ============================================================================
  * ARQUIVO PRINCIPAL DE CONFIGURAÇÃO DO PORTFÓLIO
- * Edite aqui seus dados pessoais, links de contato, stack e projetos da Vercel.
+ * Edite aqui seus dados pessoais, links de contato, stack e projetos.
  * ============================================================================
  */
 export const PORTFOLIO = {
@@ -43,11 +43,12 @@ export const PORTFOLIO = {
     headlineHighlight: 'que trabalham por você.',
     subheadline:
       'Desenvolvo aplicações web sob medida e automações inteligentes com React, TypeScript, Node.js, PHP e Python — do código limpo em produção ao resultado real para empresas.',
-    location: 'Brasil · Remoto',
-    email: 'contato@seudominio.com',
-    whatsappUrl: 'https://wa.me/5500000000000?text=Ol%C3%A1!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar.',
+    location: 'Bauru - SP · Remoto',
+    email: 'yohanparrela.dev@gmail.com',
+    whatsappUrl:
+      'https://wa.me/5514910056585?text=Ol%C3%A1%20Yohan!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar.',
     githubUrl: 'https://github.com/YohanParrela',
-    linkedinUrl: 'https://linkedin.com/in/seu-usuario',
+    linkedinUrl: 'https://www.linkedin.com/in/yohan-parrela-928b28398/',
     resumeUrl: '', // Opcional: coloque "/curriculo.pdf" quando adicionar seu PDF na pasta public/
   },
 
@@ -60,7 +61,7 @@ export const PORTFOLIO = {
     {
       label: 'Automações & Integrações',
       value: 'Python · Node.js',
-      detail: 'Elimine tarefas manuais conectando APIs, CRMs e alertas',
+      detail: 'Elimine tarefas manuais conectando APIs, IA e fluxos reais',
     },
     {
       label: 'Entrega Completa',
@@ -71,84 +72,66 @@ export const PORTFOLIO = {
 
   /**
    * PROJETOS (SITES E AUTOMAÇÕES)
-   * Troque os links `liveUrl` pelos seus endereços reais na Vercel.
-   * Para usar um print próprio, salve a imagem em `public/previews/` e aponte em `previewImage`.
-   * Se quiser preview automático direto da URL da Vercel, basta deixar `previewImage: ''`.
    */
   projects: [
     {
-      id: 'finpulse',
-      title: 'FinPulse — Dashboard Financeiro',
-      category: 'site',
+      id: 'orcaflow',
+      title: 'OrçaFlow — Orçamentos com IA',
+      category: 'automacao',
       shortDescription:
-        'Aplicação web de controle financeiro com gráficos interativos, filtros por período e visão clara de receitas e despesas.',
-      impact: 'Interface em tempo real',
-      stack: ['React', 'TypeScript', 'Node.js'],
-      liveUrl: 'https://finpulse-demo.vercel.app',
-      githubUrl: 'https://github.com/seu-usuario/finpulse',
-      previewImage: '/previews/finpulse.svg',
+        'Plataforma SaaS que transforma descrições livres em orçamentos profissionais com IA, geração automática de PDF A4, link público de aprovação, Kanban e cobrança integrada.',
+      impact: 'SaaS + Automação com IA',
+      stack: ['React', 'TypeScript', 'Next.js', 'Supabase'],
+      liveUrl: 'https://orcaflow-iota.vercel.app',
+      githubUrl: 'https://github.com/YohanParrela/orcaflow',
+      previewImage: '/previews/orcaflow.jpg',
       featured: true,
     },
     {
       id: 'leadflow',
-      title: 'LeadFlow — Automação de Leads & CRM',
+      title: 'LeadFlow — Prospecção no Google Maps',
       category: 'automacao',
       shortDescription:
-        'Fluxo automatizado que captura leads de landing pages, qualifica os dados e dispara mensagens + registro automático no CRM.',
-      impact: '-15h/semana de trabalho manual',
-      stack: ['Node.js', 'TypeScript', 'Python'],
-      liveUrl: 'https://leadflow-automation.vercel.app',
-      githubUrl: 'https://github.com/seu-usuario/leadflow',
+        'Automação em Python que encontra empresas no Google Maps sem site ou com site desatualizado, prioriza negócios bem avaliados e acelera o contato no WhatsApp com ajuda de IA.',
+      impact: 'Prospecção & CRM em Python',
+      stack: ['Python', 'JavaScript', 'Google Places API', 'SQLite'],
+      liveUrl: 'https://github.com/YohanParrela/LeadFlow',
+      githubUrl: 'https://github.com/YohanParrela/LeadFlow',
       previewImage: '/previews/leadflow.svg',
       featured: true,
     },
     {
-      id: 'novaclin',
-      title: 'NovaClin — Site & Agendamento Online',
+      id: 'rei-do-box',
+      title: 'Rei do Box Bauru',
       category: 'site',
       shortDescription:
-        'Site institucional focado em conversão integrado a painel de horários e confirmação automática de consultas.',
-      impact: 'Agendamento 100% online',
-      stack: ['PHP', 'JavaScript', 'React'],
-      liveUrl: 'https://novaclin-app.vercel.app',
-      githubUrl: 'https://github.com/seu-usuario/novaclin',
-      previewImage: '/previews/novaclin.svg',
+        'Site institucional sob medida para vidraçaria e esquadrias em Bauru-SP, destacando portfólio de obras reais, diferenciais técnicos e conversão direta para orçamento no WhatsApp.',
+      impact: 'Foco em conversão local',
+      stack: ['React', 'TypeScript', 'Tailwind CSS'],
+      liveUrl: 'https://rei-do-box-bauru-two.vercel.app',
+      previewImage: '/previews/rei-do-box.jpg',
     },
     {
-      id: 'monitor-precos',
-      title: 'PriceRadar — Monitor de Preços & Alertas',
-      category: 'automacao',
-      shortDescription:
-        'Robô em Python com painel web na Vercel que acompanha variações de mercado diariamente e gera relatórios automáticos.',
-      impact: 'Monitoramento 24/7',
-      stack: ['Python', 'React', 'TypeScript'],
-      liveUrl: 'https://priceradar-bot.vercel.app',
-      githubUrl: 'https://github.com/seu-usuario/priceradar',
-      previewImage: '/previews/monitor-precos.svg',
-    },
-    {
-      id: 'catalogopro',
-      title: 'CatalogoPro — Vitrine Digital Rápida',
+      id: 'moveis-pereira',
+      title: 'Móveis Pereira — Planejados',
       category: 'site',
       shortDescription:
-        'Catálogo interativo com busca instantânea, filtros por categoria e fechamento direto no WhatsApp com pedido estruturado.',
-      impact: 'Carregamento ultrarrápido',
-      stack: ['React', 'TypeScript', 'JavaScript'],
-      liveUrl: 'https://catalogopro-web.vercel.app',
-      githubUrl: 'https://github.com/seu-usuario/catalogopro',
-      previewImage: '/previews/catalogopro.svg',
+        'Experiência web sofisticada para marcenaria de móveis planejados em Bauru-SP, apresentando ambientes, processo de criação e fluxo simples para solicitação de orçamento.',
+      impact: 'Design editorial & rápido',
+      stack: ['React', 'TypeScript', 'Tailwind CSS'],
+      liveUrl: 'https://moveis-pereira.vercel.app',
+      previewImage: '/previews/moveis-pereira.jpg',
     },
     {
-      id: 'fiscalsync',
-      title: 'FiscalSync — Integração Webhooks & ERP',
-      category: 'automacao',
+      id: 'savi-clinic',
+      title: 'Savi Clinic Odontologia',
+      category: 'site',
       shortDescription:
-        'Orquestrador de webhooks que conecta pagamentos, emissão de notas e notificações por e-mail com logs de auditoria.',
-      impact: 'Zero retrabalho operacional',
-      stack: ['PHP', 'Node.js', 'JavaScript'],
-      liveUrl: 'https://fiscalsync-panel.vercel.app',
-      githubUrl: 'https://github.com/seu-usuario/fiscalsync',
-      previewImage: '/previews/fiscalsync.svg',
+        'Site institucional para clínica odontológica em Bauru-SP com apresentação clara de tratamentos, estrutura da clínica, responsável técnico e agendamento direto pelo WhatsApp.',
+      impact: 'Agendamento direto',
+      stack: ['React', 'TypeScript', 'Tailwind CSS'],
+      liveUrl: 'https://savi-clinic-five.vercel.app',
+      previewImage: '/previews/savi-clinic.jpg',
     },
   ] satisfies ProjectItem[],
 
