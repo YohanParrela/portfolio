@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, Terminal, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
 
 const NAV_LINKS = [
@@ -20,9 +20,11 @@ export function Navbar() {
           href="#topo"
           className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-100 transition-opacity hover:opacity-85"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-indigo-500/30 bg-indigo-500/15 text-indigo-300">
-            <Terminal className="h-3.5 w-3.5" />
-          </span>
+          <img
+            src={PORTFOLIO.profile.avatarUrl}
+            alt={PORTFOLIO.profile.name}
+            className="h-7 w-7 rounded-full object-cover object-[50%_18%] ring-1 ring-white/20"
+          />
           <span>{PORTFOLIO.profile.brandShort}</span>
         </a>
 

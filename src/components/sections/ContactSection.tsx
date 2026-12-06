@@ -33,6 +33,14 @@ export function ContactSection() {
                 className="pointer-events-none absolute left-1/2 top-0 h-32 w-80 -translate-x-1/2 rounded-full bg-indigo-500/20 blur-3xl"
               />
 
+              <div className="mb-4 flex justify-center">
+                <img
+                  src={profile.avatarUrl}
+                  alt={profile.name}
+                  className="h-14 w-14 rounded-full object-cover object-[50%_18%] ring-2 ring-white/15"
+                />
+              </div>
+
               <p className="font-mono text-xs font-medium uppercase tracking-widest text-indigo-400">
                 Vamos conversar
               </p>

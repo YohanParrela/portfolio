@@ -37,6 +37,7 @@ export const PORTFOLIO = {
   profile: {
     name: 'Yohan Parrela',
     brandShort: 'yohan.dev',
+    avatarUrl: '/avatar.jpg',
     role: 'Desenvolvedor Full-Stack & Automações',
     availabilityBadge: 'Disponível para vagas e projetos',
     headlineTop: 'Sites rápidos e automações',

@@ -19,6 +19,32 @@ export function Hero() {
 
       <div className="mx-auto max-w-5xl px-4">
         <div className="mx-auto max-w-3xl text-center">
+          {/* Profile Avatar + Name */}
+          <BlurFade delay={0.02}>
+            <div className="mb-5 flex flex-col items-center gap-3">
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-1 rounded-full bg-gradient-to-tr from-indigo-500/50 via-sky-400/30 to-indigo-500/50 blur-md"
+                />
+                <img
+                  src={profile.avatarUrl}
+                  alt={profile.name}
+                  className="relative h-20 w-20 rounded-full object-cover object-[50%_18%] ring-2 ring-white/15 sm:h-24 sm:w-24"
+                />
+                <span
+                  title="Disponível"
+                  className="absolute bottom-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#09090b]"
+                >
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                </span>
+              </div>
+              <p className="text-sm font-medium text-zinc-300">
+                Olá, eu sou <span className="font-semibold text-zinc-50">{profile.name}</span>
+              </p>
+            </div>
+          </BlurFade>
+
           {/* Status badge */}
           <BlurFade delay={0.04}>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-zinc-900/80 px-3.5 py-1.5 text-xs font-medium text-zinc-300 backdrop-blur-md">
