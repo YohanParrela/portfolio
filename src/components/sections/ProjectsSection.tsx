@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Bot, Github, Globe, Sparkles } from 'lucide-react';
 import { PORTFOLIO, type ProjectCategory } from '../../data/portfolio';
+import { playTabSwitch } from '../../lib/sound';
 import { cn } from '../../lib/utils';
 import { BlurFade } from '../ui/BlurFade';
 import { ProjectPreview } from '../ui/ProjectPreview';
@@ -64,8 +65,14 @@ export function ProjectsSection() {
                     key={filter.id}
                     type="button"
                     role="tab"
+                    data-sound="custom"
                     aria-selected={isActive}
-                    onClick={() => setActiveFilter(filter.id)}
+                    onClick={() => {
+                      if (activeFilter !== filter.id) {
+                        playTabSwitch();
+                      }
+                      setActiveFilter(filter.id);
+                    }}
                     className={cn(
                       'relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors sm:text-sm',
                       isActive ? 'text-zinc-950' : 'text-zinc-400 hover:text-zinc-100'

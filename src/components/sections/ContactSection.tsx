@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
+import { playSuccess } from '../../lib/sound';
 import { BlurFade } from '../ui/BlurFade';
 import { SpotlightCard } from '../ui/SpotlightCard';
 
@@ -9,6 +10,7 @@ export function ContactSection() {
   const { profile } = PORTFOLIO;
 
   async function handleCopyEmail() {
+    playSuccess();
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
@@ -67,6 +69,7 @@ export function ContactSection() {
 
                 <button
                   type="button"
+                  data-sound="custom"
                   onClick={handleCopyEmail}
                   className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-zinc-950/80 px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-white/[0.26] hover:bg-zinc-900"
                 >

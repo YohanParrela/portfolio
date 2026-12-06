@@ -1,6 +1,12 @@
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Menu, Volume2, VolumeX, X } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolio';
+import {
+  isSoundEnabled,
+  playClick,
+  setSoundEnabled,
+  subscribeSound,
+} from '../../lib/sound';
 
 const NAV_LINKS = [
   { label: 'Projetos', href: '#projetos' },
@@ -11,6 +17,17 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
+
+  useEffect(() => subscribeSound(setSoundOn), []);
+
+  function toggleSound() {
+    const next = !soundOn;
+    setSoundEnabled(next);
+    if (next) {
+      playClick(false);
+    }
+  }
 
   return (
     <header className="sticky top-4 z-50 mx-auto max-w-5xl px-4">
@@ -42,8 +59,23 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* Right CTA + Mobile Toggle */}
+        {/* Right Sound Toggle + CTA + Mobile Toggle */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            data-sound="custom"
+            onClick={toggleSound}
+            aria-label={soundOn ? 'Desativar efeitos sonoros' : 'Ativar efeitos sonoros'}
+            title={soundOn ? 'Som ativado (clique para mutar)' : 'Som mutado (clique para ativar)'}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.08] bg-zinc-900/70 text-zinc-300 transition-colors hover:border-white/[0.18] hover:text-zinc-100"
+          >
+            {soundOn ? (
+              <Volume2 className="h-3.5 w-3.5 text-indigo-300" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5 text-zinc-500" />
+            )}
+          </button>
+
           <a
             href="#contato"
             className="hidden rounded-full bg-zinc-100 px-4 py-1.5 text-xs font-semibold text-zinc-950 transition-all hover:bg-white sm:inline-flex"
